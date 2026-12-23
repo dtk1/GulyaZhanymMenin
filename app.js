@@ -905,7 +905,7 @@
           else updateAudioUI();
         } else {
           updateAudioUI();
-          if (audioHelp) audioHelp.textContent = `Выбран трек: ${currentLabel}. Нажмите «Включить песню».`;
+          if (audioHelp) audioHelp.textContent = `Выбран трек: ${currentLabel}. Нажми «Включить песню».`;
         }
       });
     });
