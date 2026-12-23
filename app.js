@@ -1101,7 +1101,7 @@
       preloadCinemaVideos();
 
       if (cinemaMeta) {
-        cinemaMeta.textContent = customMeta || '25 декабря, Pozza di Fassa, Val di Fassa';
+        cinemaMeta.textContent = customMeta || '24 декабря, выезд в 07:00, Pozza di Fassa, Val di Fassa';
       }
 
       if (cinemaEl && triggerEl) {
@@ -1167,7 +1167,7 @@
               : 'Да, ты нашла наш секрет! ';
           if (quizFeedback) quizFeedback.textContent = `${prefix}Открываю…`;
           window.setTimeout(() => {
-            openWowReveal(btn, `${prefix}Так начинается наша новая глава, Pozza di Fassa, Val di Fassa`);
+            openWowReveal(btn, `${prefix}24 декабря, выезд в 07:00, Pozza di Fassa, Val di Fassa`);
           }, 260);
         } else {
           wrongAttempts += 1;
@@ -1181,7 +1181,7 @@
     });
 
     revealSecretBtn.addEventListener('click', () => {
-      openWowReveal(revealSecretBtn, 'Так начинается наша новая глава, Pozza di Fassa, Val di Fassa');
+      openWowReveal(revealSecretBtn, '24 декабря, выезд в 07:00, Pozza di Fassa, Val di Fassa');
     });
 
     if (replayCinemaBtn) {
@@ -1225,9 +1225,9 @@
         'BEGIN:VEVENT',
         'SUMMARY:Годовщина с Пасёнии в QC Terme Dolomiti',
         'LOCATION:QC Terme Dolomiti, Strada di Bagnes 21, 38036 Pozza di Fassa TN, Italy',
-        'DESCRIPTION:Наша годовщина с 25.12.2025. Термальный день вдвоём, открытые бассейны, альпийские сауны и вечерний Aperiterme.',
-        'DTSTART:20261225T100000',
-        'DTEND:20261225T210000',
+        'DESCRIPTION:Выезд 24 декабря в 07:00. Наша годовщина с 25.12.2025. Термальный день вдвоём, открытые бассейны, альпийские сауны и вечерний Aperiterme.',
+        'DTSTART:20261224T070000',
+        'DTEND:20261224T210000',
         'END:VEVENT',
         'END:VCALENDAR',
       ].join('\r\n');
