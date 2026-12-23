@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Для Пасёнии, 25 декабря</title>
+  <meta name="description" content="Небольшой сюрприз для Пасёнии на нашу годовщину с 25 декабря 2025 года.">
+  <link rel="preload" as="image" href="./media/video-poster.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Funnel+Sans:wght@400;500&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к истории</a>
+
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="wordmark" href="#top" aria-label="Для Пасёнии, начало страницы">Для Пасёнии</a>
+      <div class="site-nav__group">
+        <nav aria-label="Главы истории">
+          <ul class="site-nav__links">
+            <li><a class="site-nav__link" href="#story">История</a></li>
+            <li><a class="site-nav__link" href="#anniversary-film">Фильм</a></li>
+            <li><a class="site-nav__link" href="#clues">Намёки</a></li>
+            <li><a class="site-nav__link" href="#music">Музыка</a></li>
+            <li><a class="site-nav__link" href="#day">Наш день</a></li>
+            <li><a class="site-nav__link" href="#voucher">Сюрприз</a></li>
+          </ul>
+        </nav>
+        <button class="btn btn--quiet btn--icon" id="nav-audio-btn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span>Включить музыку</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Chapter 1: Immediate Video Opening Hero (zero spoilers) -->
+    <section class="hero" id="top" data-loop>
+      <canvas class="light-canvas hero__light" data-caustics aria-hidden="true"></canvas>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title">Пасёнии, с этого всё началось</h1>
+          <p class="lead hero__lead">25 декабря 2025, четыре утра. Включи звук у этого видео: вот такими живыми и счастливыми мы начинали нашу историю, а в конце страницы тебя ждёт сюрприз.</p>
+          <div class="hero__actions">
+            <button class="btn btn--icon" id="hero-sound-btn" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span>Включить звук видео</span>
+            </button>
+            <a class="btn btn--clear" href="#story">Начать историю</a>
+          </div>
+
+          <div class="hero__audio-controls">
+            <label class="hero__volume" for="hero-gain">
+              <span>Громкость голоса</span>
+              <input id="hero-gain" type="range" min="100" max="350" step="10" value="260">
+              <span class="num" id="hero-gain-val">260%</span>
+            </label>
+          </div>
+
+          <div class="hero__foot">
+            <button class="btn btn--quiet" id="hero-video-toggle" type="button" aria-pressed="false">Пауза видео</button>
+            <button class="btn btn--quiet" id="hero-video-restart" type="button">Сначала со звуком</button>
+            <button class="btn btn--quiet" type="button" data-loop-toggle>Пауза света</button>
+          </div>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="hero__video-frame" id="hero-video-wrap">
+            <video class="hero__video"
+                   id="hero-video"
+                   autoplay
+                   muted
+                   loop
+                   playsinline
+                   preload="auto"
+                   poster="./media/video-poster.jpg">
+              <source src="./media/our-video.mp4" type="video/mp4">
+            </video>
+            <button class="btn btn--clear btn--icon hero__sound-overlay" id="hero-overlay-sound" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span>Нажми для звука</span>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chapter 2: The 4 AM Miracle & Real Couple Photos -->
+    <section class="story" id="story" aria-labelledby="story-heading">
+      <div class="container sticky-stack">
+        <div class="pane-sticky" data-reveal>
+          <h2 id="story-heading">От первого шага до ночи в четыре утра</h2>
+          <p class="story__lead">Всё началось ещё раньше: с Флоренции, когда я сделал первый шаг к тебе. А потом пришла ночь 25 декабря и те самые четыре утра, когда случилось наше маленькое чудо и мы наконец признались друг другу.</p>
+          <p class="story__since">Вместе с <time datetime="2025-12-25">25.12.2025</time>, шаг за шагом от самого начала.</p>
+        </div>
+
+        <div class="pane-scroll">
+          <figure class="chapter-card" data-reveal>
+            <div class="florence-diptych">
+              <div class="chapter-card__frame florence-diptych__cell">
+                <img src="./photos/2026-12-23%2013.13.30.jpg"
+                     width="960"
+                     height="1280"
+                     alt="Мы вдвоём в зимних пальто у собора во Флоренции"
+                     style="object-position: 50% 25%"
+                     loading="lazy">
+              </div>
+              <div class="chapter-card__frame florence-diptych__cell florence-video-wrap" id="florence-video-wrap">
+                <video class="hero__video"
+                       id="florence-video"
+                       autoplay
+                       muted
+                       loop
+                       playsinline
+                       preload="metadata"
+                       poster="./media/florence-poster.jpg">
+                  <source src="./media/florence.mp4" type="video/mp4">
+                </video>
+                <div class="florence-video-bar">
+                  <button class="btn btn--clear btn--quiet-sm" id="florence-sound-btn" type="button" aria-pressed="false">Звук</button>
+                  <button class="btn btn--clear btn--quiet-sm" id="florence-toggle-btn" type="button" aria-pressed="false">Пауза</button>
+                </div>
+              </div>
+            </div>
+            <figcaption class="chapter-card__caption">
+              <h3 class="chapter-card__title">Флоренция, мой первый шаг</h3>
+              <p class="chapter-card__text">Мы тогда ещё не встречались, но в тот день с цветами у собора я уже делал свой первый шаг к тебе и просто хотел смотреть на твою улыбку.</p>
+            </figcaption>
+          </figure>
+
+          <div class="chapter-switch" data-switch data-reveal>
+            <div class="seg" role="tablist" aria-label="Наши любимые моменты">
+              <button class="seg__tab" type="button" role="tab" id="tab-s2" aria-controls="panel-s2" aria-selected="true">Горы</button>
+              <button class="seg__tab" type="button" role="tab" id="tab-s3" aria-controls="panel-s3" aria-selected="false" tabindex="-1">Свечи</button>
+              <button class="seg__tab" type="button" role="tab" id="tab-s4" aria-controls="panel-s4" aria-selected="false" tabindex="-1">Рядом</button>
+              <button class="seg__tab" type="button" role="tab" id="tab-s5" aria-controls="panel-s5" aria-selected="false" tabindex="-1">Улыбки</button>
+            </div>
+
+            <div role="tabpanel" id="panel-s2" aria-labelledby="tab-s2">
+              <figure class="chapter-card">
+                <div class="chapter-card__frame">
+                  <img src="./photos/2026-12-23%2013.13.45.jpg"
+                       width="959"
+                       height="1280"
+                       alt="Мы улыбаемся на солнце на фоне гор"
+                       style="object-position: 50% 22%"
+                       loading="lazy">
+                </div>
+                <figcaption class="chapter-card__caption">
+                  <h3 class="chapter-card__title">Горный воздух</h3>
+                  <p class="chapter-card__text">Ясное небо, горы и наши улыбки, к которым хочется возвращаться.</p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div role="tabpanel" id="panel-s3" aria-labelledby="tab-s3" hidden>
+              <figure class="chapter-card">
+                <div class="chapter-card__frame">
+                  <img src="./photos/2026-12-23%2013.14.04.jpg"
+                       width="959"
+                       height="1280"
+                       alt="Мы вдвоём на концерте при свечах"
+                       style="object-position: 50% 30%"
+                       loading="lazy">
+                </div>
+                <figcaption class="chapter-card__caption">
+                  <h3 class="chapter-card__title">Вечер при свечах</h3>
+                  <p class="chapter-card__text">Тёплый свет, музыка и ощущение, что весь вечер только для нас.</p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div role="tabpanel" id="panel-s4" aria-labelledby="tab-s4" hidden>
+              <figure class="chapter-card">
+                <div class="chapter-card__frame">
+                  <img src="./photos/2026-12-23%2013.14.02.jpg"
+                       width="960"
+                       height="1280"
+                       alt="Поцелуй в щёку перед зеркалом в уютных толстовках"
+                       style="object-position: 50% 35%"
+                       loading="lazy">
+                </div>
+                <figcaption class="chapter-card__caption">
+                  <h3 class="chapter-card__title">Тепло в мелочах</h3>
+                  <p class="chapter-card__text">Самые простые минуты, в которых больше всего любви.</p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div role="tabpanel" id="panel-s5" aria-labelledby="tab-s5" hidden>
+              <figure class="chapter-card">
+                <div class="chapter-card__frame">
+                  <img src="./photos/2026-12-23%2013.13.33.jpg"
+                       width="960"
+                       height="1280"
+                       alt="Мы улыбаемся у светлого окна"
+                       style="object-position: 50% 25%"
+                       loading="lazy">
+                </div>
+                <figcaption class="chapter-card__caption">
+                  <h3 class="chapter-card__title">Наши улыбки</h3>
+                  <p class="chapter-card__text">Смех, поездки и тихие дни, которые хочется повторять снова.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal album rail with all remaining couple photos -->
+      <div class="container album-head" data-reveal>
+        <h3 class="album-head__title">Наши моменты после 25 декабря</h3>
+        <p class="album-head__note">Листай в сторону, здесь ещё одиннадцать тёплых кадров вместе.</p>
+      </div>
+
+      <div class="rail-wrap" tabindex="0" aria-label="Альбом наших фотографий">
+        <ul class="photo-rail">
+          <li class="photo-rail__item photo-rail__item--wide">
+            <img src="./photos/2026-12-23%2013.13.38.jpg" width="1280" height="960" alt="Вдвоём в солнечных горах" style="object-position: 50% 25%" loading="lazy">
+          </li>
+          <li class="photo-rail__item">
+            <img src="./photos/2026-12-23%2013.13.52.jpg" width="960" height="1280" alt="Домашнее фото в зеркале" style="object-position: 50% 25%" loading="lazy">
+          </li>
+          <li class="photo-rail__item photo-rail__item--wide">
+            <img src="./photos/2026-12-23%2013.12.58.jpg" width="1280" height="960" alt="Весёлое селфи вдвоём" style="object-position: 50% 20%" loading="lazy">
+          </li>
+          <li class="photo-rail__item">
+            <img src="./photos/2026-12-23%2013.13.47.jpg" width="959" height="1280" alt="Смешное фото вдвоём" style="object-position: 50% 25%" loading="lazy">
+          </li>
+          <li class="photo-rail__item">
+            <img src="./photos/2026-12-23%2013.13.55.jpg" width="959" height="1280" alt="Учёба вдвоём в библиотеке" style="object-position: 50% 35%" loading="lazy">
+          </li>
+          <li class="photo-rail__item">
+            <img src="./photos/2026-12-23%2013.13.59.jpg" width="960" height="1280" alt="Объятия в зеркале" style="object-position: 50% 30%" loading="lazy">
+          </li>
+          <li class="photo-rail__item">
+            <img src="./photos/2026-12-23%2013.14.08.jpg" width="960" height="1280" alt="Вечерний портрет вдвоём" style="object-position: 50% 25%" loading="lazy">
+          </li>
+          <li class="photo-rail__item photo-rail__item--wide">
+            <img src="./photos/2026-12-23%2013.14.10.jpg" width="1280" height="960" alt="Прогулка по вечернему городу" style="object-position: 50% 25%" loading="lazy">
+          </li>
+          <li class="photo-rail__item">
+            <img src="./photos/2026-12-23%2013.13.50.jpg" width="959" height="1280" alt="Селфи крупным планом" style="object-position: 50% 30%" loading="lazy">
+          </li>
+          <li class="photo-rail__item">
+            <img src="./photos/2026-12-23%2013.14.13.jpg" width="960" height="1280" alt="Вечерняя прогулка и ужин" style="object-position: 50% 35%" loading="lazy">
+          </li>
+          <li class="photo-rail__item">
+            <img src="./photos/2026-12-23%2013.13.25.jpg" width="960" height="1280" alt="Твоя искренняя улыбка" style="object-position: 50% 35%" loading="lazy">
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Chapter 2.5: Full Anniversary Memory Film (9:16 with Pizza - Pyatnitsa & Live Voices) -->
+    <section class="anniv-film" id="anniversary-film" aria-labelledby="anniv-film-heading">
+      <div class="container anniv-film__grid">
+        <div class="anniv-film__copy" data-reveal>
+          <h2 id="anniv-film-heading">Как всё начиналось: первые месяцы</h2>
+          <p class="lead anniv-film__lead">Я собрал кадры из наших самых первых месяцев вместе: Флоренцию, закат в Венеции, горы и живые голоса под «Пятницу». Посмотри до конца, а потом листай к подарку.</p>
+          <div class="anniv-film__actions">
+            <button class="btn btn--icon" id="anniv-film-play-btn" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="7 5 19 12 7 19 7 5"></polygon>
+              </svg>
+              <span>Смотреть фильм со звуком</span>
+            </button>
+            <button class="btn btn--clear" id="anniv-film-fs-btn" type="button">На весь экран</button>
+          </div>
+          <p class="anniv-film__meta">Первые месяцы с 25.12.2025, длительность 3:07, фоновая музыка сайта мягко встанет на паузу.</p>
+        </div>
+
+        <figure class="anniv-film__visual" data-reveal style="--i: 1">
+          <div class="anniv-film__frame" id="anniv-film-frame">
+            <video class="anniv-film__video"
+                   id="anniv-film-video"
+                   controls
+                   playsinline
+                   preload="metadata"
+                   poster="./media/anniversary-film-poster.jpg">
+              <source src="./media/anniversary-film-web.mp4" type="video/mp4">
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+            <button class="anniv-film__overlay" id="anniv-film-overlay" type="button" aria-label="Включить наш памятный фильм со звуком">
+              <span class="anniv-film__play-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="8 5 20 12 8 19 8 5"></polygon>
+                </svg>
+              </span>
+              <span class="anniv-film__overlay-label">Включить фильм, 3:07</span>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Four Sensory Clues (Intrigue — destination not revealed yet!) -->
+    <section class="reveal-band" id="clues" aria-labelledby="clues-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="clues-heading">А теперь про наш новый день</h2>
+          <p class="lead section-head__lead">Всё началось в четыре утра, а сегодня я хочу подарить нам особенное продолжение. Пока не назову место, просто поймай четыре ощущения.</p>
+        </div>
+      </div>
+
+      <div class="rail-wrap" tabindex="0" aria-label="Четыре намёка на сюрприз">
+        <ol class="rail">
+          <li class="rail__card" data-reveal style="--i: 0">
+            <div class="rail__body">
+              <h3 class="rail__title">Чистый воздух</h3>
+              <p class="rail__text">Прохлада снаружи, снег на вершинах и вид, от которого хочется молчать.</p>
+            </div>
+          </li>
+          <li class="rail__card" data-reveal style="--i: 1">
+            <div class="rail__body">
+              <h3 class="rail__title">Тёплая вода</h3>
+              <p class="rail__text">Горячий пар поднимается прямо в зимнее небо, а нам совсем не холодно.</p>
+            </div>
+          </li>
+          <li class="rail__card" data-reveal style="--i: 2">
+            <div class="rail__body">
+              <h3 class="rail__title">Тишина и дерево</h3>
+              <p class="rail__text">Запах хвои, приглушённый свет и несколько часов без спешки и телефонов.</p>
+            </div>
+          </li>
+          <li class="rail__card" data-reveal style="--i: 3">
+            <div class="rail__body">
+              <h3 class="rail__title">Закат в тепле</h3>
+              <p class="rail__text">Вечерний бокал в мягких халатах, когда вокруг медленно наступают сумерки.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Soundtrack for the Moment (zero spoilers) -->
+    <section class="film" id="music" aria-labelledby="music-heading">
+      <div class="container film__layout">
+        <figure class="music-cover" data-reveal>
+          <div class="music-cover__frame music-cover__frame--landscape">
+            <img src="./photos/2026-12-23%2013.13.42.jpg"
+                 width="1280"
+                 height="960"
+                 alt="Поцелуй на фоне заснеженных гор под ясным небом"
+                 style="object-position: 50% 35%"
+                 loading="lazy">
+          </div>
+        </figure>
+
+        <div class="film__side" data-reveal style="--i: 1">
+          <div class="film__intro">
+            <h2 id="music-heading">Под какую музыку мы туда поедем</h2>
+            <p class="lead section-head__lead">Включи песню для дороги и посмотри план нашего дня, а сразу за ним попробуй угадать сам сюрприз.</p>
+          </div>
+
+          <div class="soundtrack">
+            <h3 class="soundtrack__title">Саундтрек дня</h3>
+            <div class="seg" role="tablist" aria-label="Выбор песни">
+              <button class="seg__tab" type="button" role="tab" data-track data-mode="yt" data-yt="SOJpE1KMUbo" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/f4/71/d6f47137-43b6-8dce-4b2c-0827045c68ae/mzaf_15227156188895023873.plus.aac.p.m4a" aria-selected="true">Dave &amp; Tems, Raindance</button>
+              <button class="seg__tab" type="button" role="tab" data-track data-mode="yt" data-yt="wxgnjwPuF7Q" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ab/47/6a/ab476ae6-c26c-ae49-bdd0-1c51db5af679/mzaf_14298134492258750285.plus.aac.p.m4a" aria-selected="false" tabindex="-1">Группа Пицца, Пятница</button>
+              <button class="seg__tab" type="button" role="tab" data-track data-mode="piano" aria-selected="false" tabindex="-1">Фортепиано, 4:00 утра</button>
+            </div>
+
+            <audio id="bg-audio" preload="none" loop></audio>
+            <div class="soundtrack__bar" id="soundtrack-bar">
+              <button class="btn btn--clear" id="audio-toggle" type="button" aria-pressed="false">Включить песню</button>
+              <div class="soundtrack__meter" aria-hidden="true">
+                <div class="soundtrack__fill" id="audio-fill"></div>
+              </div>
+              <span class="soundtrack__time num" id="audio-time">0:00</span>
+              <label class="btn btn--quiet file-btn" for="audio-file-input">
+                <span>Свой MP3</span>
+                <input id="audio-file-input" type="file" accept="audio/*">
+              </label>
+            </div>
+
+            <div class="soundtrack__embed" id="yt-embed-shell">
+              <div id="yt-player-host"></div>
+            </div>
+
+            <p class="soundtrack__help" id="audio-help" role="status">Выбрано: Dave &amp; Tems, «Raindance». Нажмите «Включить песню» или кнопку «Включить музыку» в шапке.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Mysterious Day Rhythm (teasing without naming the place) -->
+    <section class="day" id="day" aria-labelledby="day-heading">
+      <div class="container day__grid">
+        <div class="day__head" data-reveal>
+          <h2 id="day-heading">Как пройдёт наш день</h2>
+          <p class="lead section-head__lead">Никаких будильников и спешки, я уже продумал каждый шаг от выезда до вечернего ужина.</p>
+        </div>
+
+        <ol class="rows" data-reveal style="--i: 1">
+          <li class="rows__item">
+            <span class="rows__when">Утро</span>
+            <h3 class="rows__title">Дорога к вершинам</h3>
+            <p class="rows__desc">Выезжаем спокойно, включаем любимые песни и оставляем город позади.</p>
+          </li>
+          <li class="rows__item">
+            <span class="rows__when">День</span>
+            <h3 class="rows__title">Тепло, вода и тишина</h3>
+            <p class="rows__desc">Несколько часов полного отдыха вдвоём среди пара и горного воздуха.</p>
+          </li>
+          <li class="rows__item">
+            <span class="rows__when">Закат</span>
+            <h3 class="rows__title">Сумерки в тепле</h3>
+            <p class="rows__desc">Встречаем вечер с бокалом в мягких халатах, глядя на горы.</p>
+          </li>
+          <li class="rows__item">
+            <span class="rows__when">Вечер</span>
+            <h3 class="rows__title">Наш ужин вдвоём</h3>
+            <p class="rows__desc">Продолжаем отмечать нашу годовщину без спешки и уведомлений.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Sealed Secret Reveal — QC Terme Dolomiti only appears on click! -->
+    <section class="voucher-section" id="voucher" aria-labelledby="voucher-heading">
+      <div class="container">
+        <div class="voucher-stage" id="voucher-stage" data-loop>
+          <canvas class="light-canvas voucher-stage__light" data-caustics aria-hidden="true"></canvas>
+
+          <!-- Ambient QC Terme Dolomiti video backdrop (activates only after secret reveal) -->
+          <div class="voucher-bg" aria-hidden="true">
+            <video class="voucher-bg__video is-active"
+                   id="voucher-vid-dolomites"
+                   muted
+                   loop
+                   playsinline
+                   preload="none"
+                   poster="./media/qc-dolomites-poster.jpg">
+              <source src="./media/qc-dolomites.mp4" type="video/mp4">
+            </video>
+            <video class="voucher-bg__video"
+                   id="voucher-vid-thermal"
+                   muted
+                   loop
+                   playsinline
+                   preload="none"
+                   poster="./media/qc-thermal-poster.jpg">
+              <source src="./media/qc-thermal.mp4" type="video/mp4">
+            </video>
+            <div class="voucher-bg__scrim"></div>
+          </div>
+
+          <!-- Sealed intrigue quiz (4 completely different romantic events, zero spa spoilers!) -->
+          <div class="secret-cover" id="secret-cover">
+            <div class="secret-cover__body">
+              <h2 id="voucher-heading">Ну что, Пасёнии, угадаешь сюрприз?</h2>
+              <p class="lead section-head__lead">Ты прошла через наши первые месяцы и увидела все намёки. Из четырёх разных свиданий я выбрал одно. Какое?</p>
+              <div class="quiz-options" role="group" aria-label="Варианты ответа, куда мы едем">
+                <button class="quiz-option" type="button" data-quiz-choice="wrong" data-hint="Вкусно звучит, и вечерний бокал действительно будет, но главное в этот день не ресторан. Попробуй другой вариант!">
+                  Ужин в горах и дегустация вина
+                </button>
+                <button class="quiz-option" type="button" data-quiz-choice="wrong" data-hint="Вода и горы точно будут, но зимой у озера слишком свежо. Там, куда мы едем, будет по-настоящему тепло. Ещё попытка!">
+                  Прогулка по озеру и зимний пикник
+                </button>
+                <button class="quiz-option" type="button" data-quiz-choice="correct">
+                  Термальный день в спа среди гор
+                </button>
+                <button class="quiz-option" type="button" data-quiz-choice="wrong" data-hint="После нашего концерта при свечах идея красивая, но в этот раз мы едем за тишиной, теплом и горным воздухом. Пробуй снова!">
+                  Концерт при свечах в старинном замке
+                </button>
+              </div>
+              <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite">Выбери событие, которое кажется самым похожим.</p>
+              <div class="secret-cover__actions">
+                <button class="btn btn--quiet" id="reveal-secret-btn" type="button" aria-expanded="false" aria-controls="secret-card">Сдаюсь, покажи секрет</button>
+              </div>
+            </div>
+            <div class="secret-cover__meta">
+              <dl class="voucher-card__details">
+                <div class="voucher-card__row">
+                  <dt>Для кого</dt>
+                  <dd>Пасёнии</dd>
+                </div>
+                <div class="voucher-card__row">
+                  <dt>Повод</dt>
+                  <dd>Наша годовщина с 25 декабря 2025</dd>
+                </div>
+                <div class="voucher-card__row">
+                  <dt>Подсказка</dt>
+                  <dd>Всё, что тебе понадобится, поместится в маленькую сумку</dd>
+                </div>
+              </dl>
+              <div class="voucher-card__footer">
+                <span>Свет воды</span>
+                <button class="btn btn--quiet" type="button" data-loop-toggle>Пауза света</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revealed invitation card (unveiled on click; visible by default if JS is off) -->
+          <div class="voucher-card secret-panel" id="secret-card" aria-live="polite">
+            <div class="voucher-card__head">
+              <h2 class="secret-panel__title">QC Terme Dolomiti</h2>
+              <p class="lead section-head__lead">Пасёнии, мы едем в термальный спа в сердце Доломит. Сохрани приглашение и просто отдыхай.</p>
+              <div class="voucher-card__actions">
+                <button class="btn" id="download-ics" type="button">Добавить в календарь</button>
+                <a class="btn btn--clear" href="https://www.openstreetmap.org/?mlat=46.4258&amp;mlon=11.6939#map=15/46.4258/11.6939" target="_blank" rel="noopener noreferrer">Открыть на карте</a>
+              </div>
+            </div>
+
+            <div>
+              <dl class="voucher-card__details">
+                <div class="voucher-card__row">
+                  <dt>Повод</dt>
+                  <dd>Наша годовщина с 25 декабря 2025 года</dd>
+                </div>
+                <div class="voucher-card__row">
+                  <dt>Когда</dt>
+                  <dd><span class="fill" data-fill="date">дата поездки</span></dd>
+                </div>
+                <div class="voucher-card__row">
+                  <dt>Адрес</dt>
+                  <dd>QC Terme Dolomiti, Strada di Bagnes 21, 38036 Pozza di Fassa, Италия</dd>
+                </div>
+                <div class="voucher-card__row">
+                  <dt>Что ждёт внутри</dt>
+                  <dd>Открытые термальные бассейны, альпийские сауны, залы тишины и вечерний Aperiterme</dd>
+                </div>
+              </dl>
+              <div class="voucher-card__footer">
+                <div class="voucher-card__footer-group">
+                  <button class="btn btn--quiet" id="replay-cinema-btn" type="button">Повторить переход</button>
+                  <button class="btn btn--quiet" id="hide-secret-btn" type="button">Скрыть секрет</button>
+                </div>
+                <button class="btn btn--quiet" id="voucher-bg-toggle" type="button" aria-pressed="false">Пауза фона</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen WOW Cinematic Reveal Portal (blooms from click coordinates on "Открыть секрет") -->
+  <div class="cinema-reveal" id="cinema-reveal" role="dialog" aria-modal="true" aria-labelledby="cinema-title" aria-hidden="true">
+    <div class="cinema-reveal__media" aria-hidden="true">
+      <video class="cinema-reveal__video is-active"
+             id="cinema-vid-dolomites"
+             muted
+             loop
+             playsinline
+             preload="none"
+             poster="./media/qc-dolomites-poster.jpg">
+        <source src="./media/qc-dolomites.mp4" type="video/mp4">
+      </video>
+      <video class="cinema-reveal__video"
+             id="cinema-vid-thermal"
+             muted
+             loop
+             playsinline
+             preload="none"
+             poster="./media/qc-thermal-poster.jpg">
+        <source src="./media/qc-thermal.mp4" type="video/mp4">
+      </video>
+      <div class="cinema-reveal__scrim"></div>
+    </div>
+
+    <div class="container cinema-reveal__content">
+      <h2 class="cinema-reveal__title" id="cinema-title">QC Terme Dolomiti</h2>
+      <p class="cinema-reveal__meta" id="cinema-meta">Так начинается наша новая глава, Pozza di Fassa, Val di Fassa</p>
+      <p class="lead cinema-reveal__lead">Пасёнии, мы едем в термальный спа в сердце Доломит: горячая вода под зимним небом, тишина и только мы вдвоём.</p>
+      <div class="cinema-reveal__actions">
+        <button class="btn" id="cinema-continue-btn" type="button">Перейти к приглашению</button>
+        <button class="btn btn--cinema" id="cinema-pause-btn" type="button" aria-pressed="false">Пауза фона</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__colophon">Для Пасёнии. С 25 декабря 2025 года и дальше.</p>
+      <ul class="site-footer__links">
+        <li><a href="#story">История</a></li>
+        <li><a href="#anniversary-film">Фильм</a></li>
+        <li><a href="#clues">Намёки</a></li>
+        <li><a href="#music">Музыка</a></li>
+        <li><a href="#day">Наш день</a></li>
+        <li><a href="#voucher">Сюрприз</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="./app.js?v=4" defer></script>
+</body>
+</html>

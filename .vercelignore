@@ -1,0 +1,10 @@
+.DS_Store
+.git/
+.hallmark/
+.vercel/
+media/anniversary-film.mp4
+media/2026-12-23*.mp4
+media/*.MOV
+photos/*.mp4
+photos/2026-12-23 14.*.jpg
+photos/2026-12-23 15.*.jpg
