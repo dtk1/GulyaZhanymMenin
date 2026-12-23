@@ -2,8 +2,8 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* 1. Organic shimmering water caustics canvas (Refract: water/pool, ~12s cycle) */
-  function initCaustics(canvas, container) {
+  /* 1. Soft sunlit Refract light canvas (clean static frame, zero distraction) */
+  function initCaustics(canvas) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -11,25 +11,6 @@
     const gridH = 92;
     const imgData = ctx.createImageData(gridW, gridH);
     const buf = imgData.data;
-
-    let rafId = 0;
-    let startTime = performance.now();
-    let elapsed = 0;
-
-    const state = {
-      seen: true,
-      hover: false,
-      focus: false,
-      held: reducedMotion.matches,
-    };
-
-    const toggleBtn = container.querySelector('[data-loop-toggle]');
-
-    function resize() {
-      canvas.width = gridW;
-      canvas.height = gridH;
-      drawFrame(elapsed);
-    }
 
     function drawFrame(tSec) {
       const t = (tSec / 12) * Math.PI * 2;
@@ -60,72 +41,16 @@
         }
       }
 
+      canvas.width = gridW;
+      canvas.height = gridH;
       ctx.putImageData(imgData, 0, 0);
     }
 
-    function tick(now) {
-      elapsed += (now - startTime) / 1000;
-      startTime = now;
-      drawFrame(elapsed);
-      rafId = requestAnimationFrame(tick);
-    }
-
-    function sync() {
-      const shouldRun = state.seen && !state.hover && !state.focus && !state.held && !reducedMotion.matches;
-      container.classList.toggle('is-running', shouldRun);
-      if (toggleBtn) {
-        toggleBtn.textContent = state.held ? 'Включить свет' : 'Пауза света';
-        toggleBtn.setAttribute('aria-pressed', String(state.held));
-      }
-      if (shouldRun && !rafId) {
-        startTime = performance.now();
-        rafId = requestAnimationFrame(tick);
-      } else if (!shouldRun && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    }
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        state.held = !state.held;
-        sync();
-      });
-    }
-
-    [
-      ['pointerenter', 'hover', true],
-      ['pointerleave', 'hover', false],
-      ['focusin', 'focus', true],
-      ['focusout', 'focus', false],
-    ].forEach(([evt, key, val]) => {
-      container.addEventListener(evt, () => {
-        state[key] = val;
-        sync();
-      });
-    });
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(([entry]) => {
-        state.seen = entry.isIntersecting;
-        sync();
-      });
-      io.observe(container);
-    }
-
-    reducedMotion.addEventListener('change', () => {
-      state.held = reducedMotion.matches;
-      sync();
-    });
-
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
-    sync();
+    drawFrame(1.4);
   }
 
   document.querySelectorAll('[data-caustics]').forEach((canvas) => {
-    const host = canvas.closest('[data-loop]') || canvas.parentElement;
-    if (host) initCaustics(canvas, host);
+    initCaustics(canvas);
   });
 
   /* 2. Reveal on scroll */
